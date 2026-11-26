@@ -8,7 +8,7 @@ It performs 8 operations selected by three switches, and the result is shown on 
 ## Operations
 | Select (S2 S1 S0) | Operation |
 |---|---|
-| 000 | ADD |
+|  000 | ADD |
 | 001 | SUB |
 | 010 | INC |
 | 011 | DEC |
