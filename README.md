@@ -1,37 +1,45 @@
 # 4-Bit ALU — Hardware Implementation
 
-A physical 4-bit Arithmetic Logic Unit built on [breadboard / PCB] using 74LS-series ICs,
-executing 8 operations and validated against complete truth tables.
+A physical 4-bit Arithmetic Logic Unit built from 74LS-series ICs on a [breadboard / PCB].
+It performs 8 operations selected by three switches, and the result is shown on LEDs.
+
+![Top view of the build](alu_top_view.jpeg)
 
 ## Operations
-| Operation | Description |
+| Select (S2 S1 S0) | Operation |
 |---|---|
-| ADD | A + B |
-| SUB | A − B |
-| INC | A + 1 |
-| DEC | A − 1 |
-| AND / OR / XOR / NAND | Bitwise logic |
-
-Operation select: [how you choose the operation, e.g. N select lines, mapping]
+| 000 | ADD |
+| 001 | SUB |
+| 010 | INC |
+| 011 | DEC |
+| 100 | AND |
+| 101 | OR |
+| 110 | XOR |
+| 111 | NAND |
 
 ## Design
-- **Combinational logic:** 74LS83 4-bit adder, [gates used for logic operations]
-- **Sequential logic:** 74LS175 quad D flip-flops, [what they store, e.g. result/operands]
-- Supply: 5 V
-- Block diagram / schematic: see `docs/schematic.png`
+- **Input registers:** 2 × 74LS175 quad D flip-flops hold operands A and B (sequential logic)
+- **Logic unit:** 74LS08 (AND), 74LS32 (OR), 74LS86 (XOR), 74LS04 (NOT, used for NAND)
+- **Arithmetic unit:** 74LS83 4-bit adder with 74LS153 multiplexers and XOR/NOT gates conditioning operand B
+- **Output select:** 4 × 74LS151 8:1 multiplexers, controlled by switches S2, S1, S0
+- **Display:** one LED per output bit, with a series resistor
+- **Timing:** 555 timer circuit for [clock / debounce]
+- **Supply:** 5 V
+
+## Circuit schematic
+![Hand-drawn circuit schematic](alu_circuit.jpeg)
 
 ## Validation
-- Tested [exact number] input combinations across all 8 operations
-- Results recorded in `docs/truth_table.[pdf/xlsx]`
-- Result: 100% match with expected outputs
+Tested all 8 operations against expected results for [exact number] input combinations.
+Result: 100% of outputs matched the expected values.
 
 ## A problem I hit
-[One real issue, e.g. wrong output, timing or wiring problem, and how you found and fixed it]
+[One real issue you faced, e.g. wrong output, wiring or timing, and how you found and fixed it]
 
 ## Repository contents
-- `images/` — photos of the build
-- `docs/` — schematic, truth table
+- `alu_top_view.jpeg` — photo of the build
+- `alu_circuit.jpeg` — circuit schematic
 - `README.md`
 
 ## Skills demonstrated
-Digital logic design · Combinational and sequential circuits · Hardware debugging · Functional verification
+Digital logic design · Combinational and sequential circuits · Multiplexer-based design · Hardware debugging
