@@ -6,16 +6,18 @@ It performs 8 operations selected by three switches, and the result is shown on 
 ![Top view of the build](alu_top_view.jpeg)
 
 ## Operations
-| Select (S2 S1 S0) | Operation |
-|---|---|
-|  000 | ADD |
-| 001 | SUB |
-| 010 | INC |
-| 011 | DEC |
-| 100 | AND |
-| 101 | OR |
-| 110 | XOR |
-| 111 | NAND |
+Example inputs: A = 2 (`0010`), B = 3 (`0011`)
+
+| Select (S2 S1 S0) | Operation | Example | Output (binary) | Output (decimal) |
+|---|---|---|---|---|
+| 000 | ADD | A + B = 2 + 3 | `0101` | 5 |
+| 001 | SUB | A − B = 2 − 3 | `1111` | −1 (15 unsigned) |
+| 010 | INC | A + 1 = 2 + 1 | `0011` | 3 |
+| 011 | DEC | A − 1 = 2 − 1 | `0001` | 1 |
+| 100 | AND | A AND B | `0010` | 2 |
+| 101 | OR | A OR B | `0011` | 3 |
+| 110 | XOR | A XOR B | `0001` | 1 |
+| 111 | NAND | NOT (A AND B) | `1101` | 13 |
 
 ## Design
 - **Input registers:** 2 × 74LS175 quad D flip-flops hold operands A and B (sequential logic)
