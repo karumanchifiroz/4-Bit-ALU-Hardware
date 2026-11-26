@@ -1,4 +1,4 @@
-# 4-Bit ALU — Hardware Implementation
+[# 4-Bit ALU — Hardware Implementation
 
 ## Overview
 A physical 4-bit Arithmetic Logic Unit built using 74LS series 
@@ -26,3 +26,4 @@ integrated circuits and discrete flip-flops, capable of executing
 ## Skills
 `Digital Logic Design` `74LS Series ICs` `Functional Verification` 
 `Hardware Prototyping` `Truth Table Validation`
+](https://github.com/karumanchifiroz/4-Bit-ALU-Hardware/blob/main/README.md)
