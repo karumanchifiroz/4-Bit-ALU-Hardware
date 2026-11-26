@@ -3,8 +3,6 @@
 A physical 4-bit Arithmetic Logic Unit built on [breadboard / PCB] using 74LS-series ICs,
 executing 8 operations and validated against complete truth tables.
 
-![Working circuit](images/circuit.jpg)
-
 ## Operations
 | Operation | Description |
 |---|---|
