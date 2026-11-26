@@ -1,29 +1,39 @@
-[# 4-Bit ALU — Hardware Implementation
+# 4-Bit ALU — Hardware Implementation
 
-## Overview
-A physical 4-bit Arithmetic Logic Unit built using 74LS series 
-integrated circuits and discrete flip-flops, capable of executing 
-8 distinct computational operations.
+A physical 4-bit Arithmetic Logic Unit built on [breadboard / PCB] using 74LS-series ICs,
+executing 8 operations and validated against complete truth tables.
 
-## Specifications
-- ALU width: 4-bit
-- Operations: 8 distinct computational operations
-- ICs used: 74LS series
-- Validation: Exhaustive truth table — all 256 input combinations tested
-- Accuracy: 100% operational accuracy
+![Working circuit](images/circuit.jpg)
 
-## Hardware Components
-- 74LS series ICs
-- Discrete flip-flops
-- Breadboard / PCB
-- Power supply (5V)
+## Operations
+| Operation | Description |
+|---|---|
+| ADD | A + B |
+| SUB | A − B |
+| INC | A + 1 |
+| DEC | A − 1 |
+| AND / OR / XOR / NAND | Bitwise logic |
 
-## What I Learned
-- Combinational and sequential digital logic design
-- Functional validation methodology
-- Hardware debugging and testing
+Operation select: [how you choose the operation, e.g. N select lines, mapping]
 
-## Skills
-`Digital Logic Design` `74LS Series ICs` `Functional Verification` 
-`Hardware Prototyping` `Truth Table Validation`
-](https://github.com/karumanchifiroz/4-Bit-ALU-Hardware/blob/main/README.md)
+## Design
+- **Combinational logic:** 74LS83 4-bit adder, [gates used for logic operations]
+- **Sequential logic:** 74LS175 quad D flip-flops, [what they store, e.g. result/operands]
+- Supply: 5 V
+- Block diagram / schematic: see `docs/schematic.png`
+
+## Validation
+- Tested [exact number] input combinations across all 8 operations
+- Results recorded in `docs/truth_table.[pdf/xlsx]`
+- Result: 100% match with expected outputs
+
+## A problem I hit
+[One real issue, e.g. wrong output, timing or wiring problem, and how you found and fixed it]
+
+## Repository contents
+- `images/` — photos of the build
+- `docs/` — schematic, truth table
+- `README.md`
+
+## Skills demonstrated
+Digital logic design · Combinational and sequential circuits · Hardware debugging · Functional verification
