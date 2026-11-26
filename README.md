@@ -33,9 +33,6 @@ It performs 8 operations selected by three switches, and the result is shown on 
 Tested all 8 operations against expected results for [exact number] input combinations.
 Result: 100% of outputs matched the expected values.
 
-## A problem I hit
-[One real issue you faced, e.g. wrong output, wiring or timing, and how you found and fixed it]
-
 ## Repository contents
 - `alu_top_view.jpeg` — photo of the build
 - `alu_circuit.jpeg` — circuit schematic
